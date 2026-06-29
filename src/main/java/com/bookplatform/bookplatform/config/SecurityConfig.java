@@ -12,6 +12,7 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+import java.util.List;
 @Configuration
 public class SecurityConfig {
     @Autowired
@@ -63,9 +64,10 @@ public class SecurityConfig {
         CorsConfiguration configuration =
                 new CorsConfiguration();
 
-        configuration.addAllowedOrigin(
-                "http://localhost:5173"
-        );
+        configuration.setAllowedOrigins(List.of(
+        "http://localhost:5173",
+        "https://book-platform-two.vercel.app"
+        ));
 
         configuration.addAllowedMethod("*");
 
