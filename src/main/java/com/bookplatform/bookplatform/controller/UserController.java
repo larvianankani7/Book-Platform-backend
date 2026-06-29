@@ -16,6 +16,7 @@ public class UserController {
 
     @PostMapping("/register")
     public User register(@RequestBody UserRequest request) {
+        System.out.println("REGISTER ENDPOINT HIT");
 
         User user = new User();
         user.setUsername(request.username);
