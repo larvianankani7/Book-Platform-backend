@@ -23,6 +23,10 @@ WORKDIR /app
 
 COPY --from=build /app/target/*.jar app.jar
 
+RUN mkdir -p /app/uploads/covers \
+    /app/uploads/pdfs \
+    /app/uploads/profiles
+
 EXPOSE 8080
 
 ENTRYPOINT ["java","-jar","app.jar"]
